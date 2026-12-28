@@ -1,0 +1,707 @@
+{
+  "ResourceRecordSets": [
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "MX",
+      "TTL": 60,
+      "ResourceRecords": [
+        {
+          "Value": "1 aspmx.l.google.com."
+        },
+        {
+          "Value": "2 alt2.aspmx.l.google.com."
+        },
+        {
+          "Value": "3 alt1.aspmx.l.google.com."
+        },
+        {
+          "Value": "4 aspmx2.googlemail.com."
+        },
+        {
+          "Value": "5 aspmx3.googlemail.com."
+        }
+      ]
+    },
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "NS",
+      "TTL": 3600,
+      "ResourceRecords": [
+        {
+          "Value": "ns-1088.awsdns-08.org."
+        },
+        {
+          "Value": "ns-1605.awsdns-08.co.uk."
+        },
+        {
+          "Value": "ns-134.awsdns-16.com."
+        },
+        {
+          "Value": "ns-938.awsdns-53.net."
+        }
+      ]
+    },
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "SOA",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "ns-1088.awsdns-08.org. awsdns-hostmaster.amazon.com. 2 7200 900 1209600 86400"
+        }
+      ]
+    },
+    {
+      "Name": "diyaccounting.co.uk.",
+      "Type": "TXT",
+      "TTL": 60,
+      "ResourceRecords": [
+        {
+          "Value": "\"v=spf1 include:_spf.google.com include:amazonses.com ~all\""
+        },
+        {
+          "Value": "\"spf2.0/pra include:_spf.google.com include:amazonses.com ~all\""
+        },
+        {
+          "Value": "\"google-site-verification=nGzIso0TVhSyaVsX5XdYtGHBdk7vLkaVKLMIdDN4ao8\""
+        }
+      ]
+    },
+    {
+      "Name": "_4195c166ead32290f6f4a3476d15490a.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_ab68ab4982da9c209e4f3671fa479b81.fyfbssdptv.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_b6532f2c9754076d2fbab6d5b30d0e11.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_98c99d2ad296876510f940b38f692f9d.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "google._domainkey.diyaccounting.co.uk.",
+      "Type": "TXT",
+      "TTL": 60,
+      "ResourceRecords": [
+        {
+          "Value": "\"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCNt4rjVcpGAeiGc6Cp/cM/HC7Z9ybIUp6LzjkQDlD/jvnWyGOskCMHZiY0vXfaxGh1BHlfGdFdcRuO8RvLIsiqTh+sarC1cCgKNw+dSoDzdXTqXDqpuC05mFX46g8U1ZnDAV06r4Um62oOgy27hjF5ZL2qhJ+QmUNdfS6+pP+4jwIDAQAB\""
+        }
+      ]
+    },
+    {
+      "Name": "ci-gateway.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "de9dto3k3vhcf.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci-gateway.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "de9dto3k3vhcf.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_0949fdd628e5bd35787b77366c0abcf3.ci-gateway.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_db598ee871c9334e6d20aeb37f2aa0cd.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_0a261bfce44ca03f5712cac0beaa6bcb.ci-gateway.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_cf67af46a86c9bd205df1cc9e718c986.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "ci-holding.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d2n0mxynwaaox4.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci-holding.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d2n0mxynwaaox4.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_35190c205a8af5a856ad68d1e6f264e5.ci-holding.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_3dc8f41ecff88de66c06ac638c8c3f78.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_9eded2bea514b0cbc387489ade4d8f15.ci-holding.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_ae6d85702a7538dfbb1d1a2b8a6ec8ea.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "ci-simulator.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d25v3yzt3lv0t9.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci-simulator.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d25v3yzt3lv0t9.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_3a66921f94b54960b7ca6d5540bc16cd.ci-simulator.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_423f85854beaa0ba80158827d856c143.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_fd3ad027770a676ce6242fffe0618517.ci-simulator.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_bed6edc1c93e1eeb118a6cd848f35dbd.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "ci-spreadsheets.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dk6ghpplfgq9t.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci-spreadsheets.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dk6ghpplfgq9t.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_d9314db1450898e066142e87c7697271.ci-spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_9e1e47b8c56b7a94811753d8aa486a28.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_e9070cc9140aeac9b9819fecdd973d39.ci-spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_2c0feaeac46cda7d9ed74db6c95f1c08.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "ci-submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "ci-accounts.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci-submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "ci-accounts.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_bf9098fc7aeedb6364b107d2f455de04.ci-submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_0135182b3e4c1fc5ea13d1e1bc2ed153.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_f1962a8661ba9ff0fe2e590e8bb43d9a.ci-submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_fb8f56990f33f4885b670c4163df8400.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "prod-gateway.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-gateway.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_1b8b242dda8897bf22f4feec938a902b.prod-gateway.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_5e122c630dba03049f09d25dff0469c4.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_8567ff80729ec3804fcc7d2a50473b60.prod-gateway.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_e95f5e44cea761bd8dc2e116b8b00ab0.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "prod-holding.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d2to3rbmqtw44v.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-holding.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d2to3rbmqtw44v.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_cc1759d2d51a9c9d7e7311cc6868e918.prod-holding.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_fd109f2939cb351750c3e9011794d471.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_eec9c1ca514bf4193dd592806a8d49f3.prod-holding.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_2d86f5ca85167f4e7c9aabf26683a6b8.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "prod-simulator.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d4s3x4pnsw5ik.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-simulator.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d4s3x4pnsw5ik.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_1bccb4c42a910b784816d6261f41f12d.prod-simulator.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_77f2c7aa5a331ba7d5397b4fe0718831.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_3bd3981ee8841aff50cc0666b17acb7a.prod-simulator.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_0ff3e3f8c36d2eefa7daad750db3d7b7.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "prod-spreadsheets.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d10s0isuhkjtrs.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-spreadsheets.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d10s0isuhkjtrs.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_362020107898ad78fb64367634394fdc.prod-spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_b8110db7b3a956754dcffd0b1604b5db.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_f8653e9d435702314522cccaf8f194a8.prod-spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_0b7c5e29cf64d0d7d59d27a4e1485085.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "prod-submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_baa63bdbc8b633a7d484735236785653.prod-submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_dc6d1e443abec63f2d990c06158605e7.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_c87484b6134308e42002ae4c28d61dd4.prod-submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_57a874f7d4276f3962b9f5603f132c22.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "spreadsheets.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d10s0isuhkjtrs.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "spreadsheets.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d10s0isuhkjtrs.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_8dab2f8ebfc73409934685d6bca59440.spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_d48c8d33cedd2901073f91736ca17edb.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_e3b39cd9d7d72d15ceeb66554b476ce4.spreadsheets.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_ae4f656bae3d41c094cfb21f7a16a5b9.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "submit.diyaccounting.co.uk.",
+      "Type": "TXT",
+      "TTL": 60,
+      "ResourceRecords": [
+        {
+          "Value": "\"google-site-verification=n1xm8_e4tO8YkSTtFLwONkJ4lfG9H4cgau12vUFxEuk\""
+        }
+      ]
+    },
+    {
+      "Name": "_57cbb14b4bfe57fe82d76adb0393152b.submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_7715bb07ad29be8a09a18388b1b64e9b.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_664750495e7316533d711ad9e8c9dd9d.submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_dc95f927a6739cc45fe700b103dcc7a4.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_87ff9ef82979c0be707b8e8206d60b38.submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_10e778331686f7097ff97e1e0fdcbdda.xlfgrmvvlj.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_3b16987868d92703f70c5032464a8c47.auth.submit.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_8d8f908347e538c3eef868cc9398b7d5.xlfgrmvvlj.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "ci.submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "ci-rootdns.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "ci.submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z0315522208PWZSSBI9AL",
+        "DNSName": "ci-rootdns.submit.diyaccounting.co.uk.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-2da1f13.submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dcyoginiyy2gn.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-2da1f13.submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dcyoginiyy2gn.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d15xe3ql2tsh9.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "prod-9f77ccb.submit.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "d15xe3ql2tsh9.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "webmail.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 1800,
+      "ResourceRecords": [
+        {
+          "Value": "ghs.google.com."
+        }
+      ]
+    },
+    {
+      "Name": "www.diyaccounting.co.uk.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "www.diyaccounting.co.uk.",
+      "Type": "AAAA",
+      "AliasTarget": {
+        "HostedZoneId": "Z2FDTNDATAQYW2",
+        "DNSName": "dnloza7zl3wfi.cloudfront.net.",
+        "EvaluateTargetHealth": false
+      }
+    },
+    {
+      "Name": "_c9009bdf3b6c4a56f72a9a4a896ce39e.www.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_250f43ddaf4132f4e535296b7670a1ad.jkddzztszm.acm-validations.aws."
+        }
+      ]
+    },
+    {
+      "Name": "_e267d6960722eb3bb33873c9ec41f06c.www.diyaccounting.co.uk.",
+      "Type": "CNAME",
+      "TTL": 300,
+      "ResourceRecords": [
+        {
+          "Value": "_fe036cc1e58bce69328a6f1b9ecf127f.fyfbssdptv.acm-validations.aws."
+        }
+      ]
+    }
+  ]
+}

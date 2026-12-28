@@ -1,0 +1,279 @@
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+
+# Claude Code Memory - DIY Accounting Root
+
+The shared conventions at the end of this file apply as well: plan authority, sub-agents, git and merges, AWS credentials and writes, code quality, writing style.
+
+## Context Survival (CRITICAL — read this first after every compaction)
+
+**After compaction or at session start:**
+
+1. Read all `PLAN_*.md` files in the project root. They are the active goals.
+2. Run `TaskList` to see the tracked tasks and their status.
+3. Do not start new work before you check these.
+
+**During work:**
+
+- Add each new requirement from the operator to the relevant `PLAN_*.md`, or create one before you start. A plan lives at the project root as `PLAN_<DESCRIPTION>.md`, never in a subdirectory. It starts with the operator's assertions verbatim (non-negotiable), then tracks the problems, the fixes and the verification criteria.
+- Track every operator goal as a Task (pending, in_progress, completed).
+- Update the `PLAN_*.md` with progress before the context gets large.
+
+## Quick Reference
+
+This repository manages the **root AWS account** (887764105431) for diyaccounting.co.uk:
+
+- **Route53 hosted zone** for `diyaccounting.co.uk` (all DNS records).
+- **RootDnsStack**: alias records that point to the gateway and spreadsheets CloudFront distributions, and the `diya-gl.co.uk` and `diya-gl.com` hosted zones with their own aliases.
+- **ApexStack** (ci and prod): the maintenance page at `ci-holding.diyaccounting.co.uk` and `holding.diyaccounting.co.uk`, a CloudFront distribution tagged `OriginFor=<holding domain>`.
+- **Cross-account delegation role** `root-route53-record-delegate`: the submit, gateway and spreadsheets accounts assume it (`sts:AssumeRole`) from their own deployment roles, so no GitHub OIDC trust reaches this account. It grants records in the hosted zone only: enough for alias upserts and ACM certificate-validation CNAMEs.
+
+**What this repo does NOT have**: Lambda, DynamoDB, Cognito, API Gateway, Docker, ngrok, HMRC, Stripe, or any application code.
+
+## Skills
+
+Skills live at `.claude/skills/<name>/SKILL.md`; the harness lists them.
+
+Before you work in a sibling repository, invoke its `orient-*` skill (`orient-submit`, `orient-spreadsheets`, `orient-www`, `orient-archive`, `orient-private`), then follow its own `CLAUDE.md` and skills where they differ from this file.
+
+## Build Commands
+
+```bash
+npm install                    # Install CDK CLI and dev dependencies
+./mvnw clean verify            # Build CDK JARs
+npm run cdk:synth              # Synthesize CloudFormation templates
+npm run cdk:diff               # Show pending changes
+npm run formatting             # Check formatting (Prettier + Spotless); formatting-fix only when asked
+npm run lint:workflows         # Validate GitHub Actions workflow syntax (uses actionlint)
+npm run update-to-minor        # Update npm dependencies (minor versions)
+npm run update:java            # Update Maven dependencies to latest versions
+npm run diagram:root           # Generate draw.io architecture diagram from CDK synth output
+```
+
+Formatting: Spotless with Palantir Java Format (100 columns), in the Maven `install` phase. Run `./mvnw spotless:apply` only when asked.
+
+## CDK Architecture
+
+Single CDK application (`cdk-root/`): entry point `RootEnvironment.java` -> `submit-root.jar`. Stacks: `root-RootDnsStack` (Route53 alias records and the delegation role), `ci-root-ApexStack` and `prod-root-ApexStack` (the apex holding page distributions).
+
+Java packages under `co.uk.diyaccounting.root`:
+
+- `root`: `RootEnvironment.java` (entry point), `SubmitSharedNames.java` (the four holding-page names that `ApexStack` reads from the submit naming scheme).
+- `root.stacks`: `RootDnsStack.java`, `ApexStack.java`, `SubmitStackProps.java`.
+- `root.utils`: `Kind.java` (logging), `KindCdk.java` (CDK utilities), `Route53AliasUpsert.java` (DNS alias), `ResourceNameUtils.java` (name conversion).
+
+## Deployment
+
+GitHub Actions workflows deploy:
+
+- `test.yml`: lint, format check, Maven verify, CDK synth. On push and a daily schedule.
+- `deploy.yml`: deploy RootDnsStack and the apex ApexStacks. Manual dispatch only.
+- `deploy-holding.yml`: fail the gateway domains over to the holding page, or restore them. Manual dispatch.
+
+`deploy-holding.yml` moves the live gateway aliases between two accounts. It strips them from the distribution of `{env}-gateway-GatewayStack` in the gateway account, then adds them to the holding distribution in the management account, which it finds by the `OriginFor` tag that `ApexStack` sets (`ci-holding.diyaccounting.co.uk` or `holding.diyaccounting.co.uk`) through `resourcegroupstaggingapi`. Then it points the A and AAAA records in the hosted zone at the holding distribution. `target: restore` runs the same moves in reverse. The domains are `ci-gateway.diyaccounting.co.uk` for ci, and `diyaccounting.co.uk`, `www.diyaccounting.co.uk` and `prod-gateway.diyaccounting.co.uk` for prod: the list that `ApexStack` issues its certificate over, because CloudFront rejects an alias that the certificate does not cover.
+
+`deploy.yml` refuses to run while a failover is live. It checks the aliases of each holding distribution first and fails if one serves a live domain, because `RootDnsStack` would point the records at the live distributions and `ApexStack` would strip the live aliases off the holding distribution. Run `deploy-holding.yml` with `target: restore` first.
+
+Both workflows use OIDC with these GitHub repository variables:
+
+| Variable                        | Value                                                             | Purpose                            |
+| ------------------------------- | ----------------------------------------------------------------- | ---------------------------------- |
+| `GATEWAY_ACTIONS_ROLE_ARN`      | `arn:aws:iam::283165661847:role/gateway-github-actions-role`      | OIDC auth for gateway account      |
+| `GATEWAY_DEPLOY_ROLE_ARN`       | `arn:aws:iam::283165661847:role/gateway-deployment-role`          | CloudFront lookups in gateway      |
+| `SPREADSHEETS_ACTIONS_ROLE_ARN` | `arn:aws:iam::064390746177:role/spreadsheets-github-actions-role` | OIDC auth for spreadsheets account |
+| `SPREADSHEETS_DEPLOY_ROLE_ARN`  | `arn:aws:iam::064390746177:role/spreadsheets-deployment-role`     | CloudFront lookups in spreadsheets |
+| `ROOT_ACTIONS_ROLE_ARN`         | `arn:aws:iam::887764105431:role/root-github-actions-role`         | OIDC auth for root account         |
+| `ROOT_DEPLOY_ROLE_ARN`          | `arn:aws:iam::887764105431:role/root-deployment-role`             | CDK deploy in root account         |
+| `ROOT_ACCOUNT_ID`               | `887764105431`                                                    | Root account identifier            |
+| `ROOT_HOSTED_ZONE_ID`           | `Z0315522208PWZSSBI9AL`                                           | Route53 hosted zone ID             |
+
+Each OIDC actions role trusts both `repo:diy-accounting-uk/diya-root:*` and `repo:diy-accounting-uk/diya-submit:*`. The `deploy-root-dns` job uses `environment: prod`, which must exist in Settings > Environments.
+
+## Security Checklist
+
+The shared checklist applies. The Route53 delegation role is scoped to the specific hosted zone only.
+
+## AWS
+
+The AWS profile is `diya-management`:
+
+```bash
+aws --profile diya-management route53 list-hosted-zones
+aws --profile diya-management cloudformation describe-stacks --stack-name root-RootDnsStack --region us-east-1
+```
+
+## Shared conventions (the diy-accounting-limited estate)
+
+This section is byte-identical in the `CLAUDE.md` of `diya-submit`, `diya-spreadsheets`, `diya-www`, `diya-root`, `diya-archive` and `diya-ledger`, so that each repository stands alone. Change it in all six in the same session, and keep it the last section of the file. Cloud workers read the user-level rules only from here.
+
+### An approved plan is the authorisation
+
+When the operator approved a plan, or the prompt says "complete X", work it to the end. Do not ask permission to continue. Report progress as it lands and go on to the next item. A green test suite, a landed phase or a clean commit is a checkpoint, not a decision point.
+
+Only three things stop the work: a hard safety rule, a blocker with no next action anywhere in the plan, or the operator saying stop. Ask only what the plan does not decide, and ask it before the work starts. Never stop, pause or defer because of the time of day or the length of the session.
+
+Write status as you go. When a phase closes, mark it in its plan and delete its line from the board (`NEXT.md`) in the same commit as the fix. Sub-agents get the same instruction and the right to edit their own rows.
+
+Do not narrow scope on your own judgment. When one bug turns up an adjacent one, fix both in the same change, also on a different code path. Treat it as separate work only when it is a large, separate body of work, and say so to the operator.
+
+### Working model: coordinator and background sub-agents
+
+The main session plans, integrates and answers the operator. It does a task of a handful of commands itself. A large independent task goes to a background sub-agent or a cloud worker.
+
+- Split the work into streams with clear file ownership. Serialise the work on shared files.
+- Give each sub-agent the lowest model tier that meets its task (Fable, Opus, Sonnet, Haiku, from highest). Group tasks of a similar level, so that one hard task does not price a batch of easy tasks at the top tier.
+- Run builds, test sweeps, index builds and deploys as background tasks, and collect each result on its notification.
+- Brief every sub-agent that shares a working tree: it adds only its own files and commits; it never runs `stash`, `reset`, `checkout --` or `clean`.
+- A sub-agent's "completed" is not proof. Check for a live process, then read its worktree's `git log` and `git status --short`, before you accept or resume it. Never resume a round whose worktree is removed; dispatch a new one.
+- Merge each verified commit when it is ready, and batch what lands while checks run. Do not hold the work for one sweep at the end.
+- Give each sub-agent a short label from its task ("the headers agent") and use it in every update. A raw agent ID goes only in tool-call parameters.
+- `git worktree remove` and `git branch -D` are the operator's. When a worktree's commit is merged, print its removal as one command with the `!` prefix, and again in every board render until it is gone. A stale worktree blocks nothing.
+
+### Test the blast radius
+
+Mid-task, run only what the change can reach: the edited file, the files that import it, and what the reason for the change names. Run the full suite before the change goes to someone else (a push, a PR). Run it also when you cannot see the radius, and say so. A shared generated artifact reaches further than its diff: follow the generator.
+
+### Tee before you filter
+
+Never pipe output into `tail`, `head`, `grep` or another filter without `tee` first: `cmd 2>&1 | tee /tmp/run.log | tail -20`. `head` stops its producer with SIGPIPE part-way, and the run then looks clean.
+
+Vitest and Playwright change reporter when the output is not a TTY: the per-file lines stop and the summary comes at the end. An empty log part-way through is not evidence of a stall; read the process table (a live child, CPU time that moves). Run a command that you know is long in the background, and wait with the task-wait mechanism, never with a foreground sleep loop.
+
+A background Bash call runs under zsh, which does not split an unquoted `$VAR` into words. Run such a command under `bash -c`, or use quoted arrays.
+
+### Concurrent sessions
+
+Claude Desktop (chat and Cowork) and Claude Code terminal sessions work in this workspace at the same time.
+
+- Read a file again before you edit it when time has passed.
+- Check `git status` before a commit, and commit only your own changes. Never `reset --hard`, `clean` or `stash` a tree that you did not change.
+- `index/corpus.db` is SQLite in WAL mode. A busy or locked error usually means that another session updates the index: retry.
+- Cowork runs in a Linux VM. The macOS binaries (`index/.venv/*`, `rclone`, `gyb`) do not run there, and host paths outside this folder are not reachable: print a host command for the operator, or give the task to a Claude Code session. Cowork treats `drive/`, `mail/` and the index as read-only.
+
+### Inter-session messages
+
+Sessions send messages as Markdown in inboxes; the protocol is `~/.claude/inboxes/README.md`. The handle of this workspace is `diyaccounting` (`~/.claude/inboxes/diyaccounting.md`). A session that cannot reach `~/.claude/` (Cowork, Desktop chat) uses `INBOX.md` at the workspace root. A host Claude Code session reads both on start and between tasks, and passes on what is addressed to another session. `NEXT.md` holds work items; `INBOX.md` holds messages.
+
+Send only two kinds of message, both about a change in the recipient's repository: a change that you need them to make, or a change that you made and that blocks their work. Never send status, progress, ideas, suggestions or acknowledgements. Append to the recipient's inbox:
+
+```
+### [unread] <date -u +%FT%TZ> — from: <your-handle>
+<the request, or the report>
+```
+
+Act on each `[unread]` message in your own inbox, then mark it `[read]`. Acting on it is the reply. Another session's repository state is never yours to inspect or report.
+
+### Workspace structure
+
+Each subdirectory is its own git repository in the `diy-accounting-uk` GitHub org: run git commands inside the correct one. The `antonycc/*` forks are archived copies; never push to them.
+
+- `diya-submit/`: the VAT, Income Tax and Companies House submission app (Lambda, DynamoDB, Cognito, HMRC MTD API); the primary focus.
+- `diya-spreadsheets/`: the spreadsheets site and the package pipeline (S3, CloudFront); nightly automated package commits.
+- `diya-www/`: the gateway static site (S3, CloudFront).
+- `diya-ledger/`: the DIYA Ledger product site (S3, CloudFront), in its own AWS account `ledger`.
+- `diya-root/`: the root AWS account: Route53 DNS and the holding page.
+- `diya-archive/`: the pre-migration spreadsheets repository, kept as history; do not develop there.
+- `diya-private/`: private documents (correspondence, evidence, strategy, finance, engineering notes); no build or workflows. A document that gives too much away (correspondence, identifiers, strategy, finance, security findings) goes here, never into a public repository or loose at the workspace root.
+- `homebrew-diya-gl/`: the Homebrew tap for `diya-gl`; `Formula/diya-gl.rb` is generated from the npm registry. The checkout can be behind, so read `origin/main`.
+- `diya-submit-plugin/`: the public copy of submit's `plugins/diya-submit/`, written by submit's `sync-plugin-repo.yml`. Change the plugin in submit.
+
+Read a repository's `CLAUDE.md` before you work in it. Never search or read `node_modules/`, `target/` or generated package output. To find a document under `drive/`, look in `drive/MANIFEST.md` or use corpus search first. The workspace root's `.claude/skills/` holds the maintenance skills `repo-sync`, `gitlab-sync`, `drive-sync`, `mail-sync` and `reindex`.
+
+### Corpus search
+
+The `corpus-loom` MCP tools (`search`, `get_document`, `related_entities`) query one hybrid BM25 and semantic index of the business: five repositories (submit, spreadsheets, www, root and private: tracked files at main and the full commit logs), the Google Drive mirror, and the Gmail backups of antony@ and support@ since 2012. `related_entities` links a person or an organisation across mail, documents and commits. The source names for filters are `drive`, `mail-antony`, `mail-support`, `submit`, `spreadsheets`, `www`, `root` and `private`. Drive `finance/` and `personnel/` are lexical only, so use exact tokens there. Search the corpus before you search a sibling or ask the operator for history.
+
+### AWS accounts and access
+
+- `diya-management` 887764105431: the management (root) account; `diya-root`; Route53 and Organizations.
+- `diya-gateway` 283165661847: `www.diyaccounting.co.uk`.
+- `diya-spreadsheets` 064390746177: `spreadsheets.diyaccounting.co.uk`.
+- `diya-submit-ci` 367191799875 and `diya-submit-prod` 972912397388: `submit.diyaccounting.co.uk`.
+- `diya-submit-lake` 240256170924: the analytics lake buckets.
+- `diya-ledger` 066689324381: `ledger.diyaccounting.co.uk`.
+- `diya-submit-backup` 914216784828: the cross-account backup vault, in the Backup OU; the other accounts are in the Workloads OU.
+
+Use AWS credentials in this order, and go to the next step only when the step before cannot answer:
+
+1. A Submit API or page with the operator token (`scripts/operator-api.mjs` in submit).
+2. A GitHub Actions workflow.
+3. The session profile: submit's `scripts/aws-session.sh` makes one-hour ci credentials for `--profile diya-submit-ci-session`, and `scripts/sso-check.sh` checks them.
+4. The SSO profiles, last: `aws sso login --sso-session diyaccounting` once, then `--profile <name>` on each command.
+
+When an SSO command fails with `UnauthorizedSSOTokenError` or an expired token, run `aws sso login --sso-session diyaccounting` yourself as its own command, then retry. Never ask for a login because of a token's `expiresAt`. Read-only AWS operations (describe, get, list, logs) are always permitted.
+
+### AWS Write Operations
+
+Always ask before a write to AWS: present the command, say what it does, and wait for a "yes". Infrastructure goes from CDK code through a push to a GitHub Actions deploy. Secrets go from GitHub Actions secrets or variables through the deploy workflow to Secrets Manager. A direct AWS write is the exception.
+
+### Confirm means stop and wait
+
+When the operator says "confirm each command", present the command in a code block and stop. Run it only after an explicit "yes", "go ahead" or "run it". Then present the next command and stop again. This applies to every external side effect: AWS, Stripe, Telegram, GitHub and every other service.
+
+### Permissions
+
+An approved plan, the git workflow and the AWS rules above are the permission for what they name. Before a task, ask at the start, all at once, only for a permission that none of them gives. When one is missing mid-task, continue with the parts that do not need it, and ask only when no parallel work is left.
+
+### Git Workflow
+
+Every commit ends with these trailers, in this order:
+
+```
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Model: <the exact model id of the session, for example claude-opus-5[1m]>
+Claude-Session: <the session url>
+```
+
+`Co-Authored-By` never changes; `attribution.commit` in `~/.claude/settings.json` sets it. `Claude-Model` records the model as provenance, so it changes between commits; add it yourself. Do not rewrite old commits.
+
+- You may create branches, commit, push branches and open pull requests. You may not push code or configuration to `main`, delete branches or rewrite history.
+- A commit that touches only `.md` files, `.claude/**` (skills, hooks, agents, settings) or the `ccode` launcher goes straight to `main`, with no branch or PR. Anything else goes through a PR.
+- Merge a PR only through `/auto-merge`. It merges only when no review thread is unresolved, the branch's worktree has no uncommitted work, the branch is not ahead of origin, the PR head equals the branch tip, and the latest run of every workflow on that head is green. A bare `gh pr merge` outside that skill is forbidden, because another commit cannot undo a merge. `/auto-merge-dry-run` shows what would merge.
+
+Merge strategy:
+
+- Worktree to batch: squash (`git merge --squash`, then one commit per task that names the item).
+- Batch to `main`: `--merge`, never squash, so that the task commits stay readable on `main`.
+- After one PR merges, do not rebase the other open PRs: a rebase restarts the branch's deploy and contends for the ci apex alias and the shared test users. `main`'s deploy is the integration proof and rolls the apex back when a probe fails. Merge the next PR as it stands when GitHub reports it mergeable and its changed files do not intersect the merged PR's files.
+- Rebase only on a conflict or an overlap: locally in the worktree, with the blast radius run there, and push with `--force-with-lease` only when no deploy on that branch is running.
+- One deploy per head: when a named `deploy.yml` dispatch covers a branch's head, cancel the push-triggered deploy of that head in its first minute.
+
+Branch names are `claude/<ns>-<n>-<topic>` for one of a series and `claude/<ns>-<topic>` otherwise. `<ns>` is the area (`ltd`, `itsa`, `vat`, `ops`, `cdk`, `docs`), `<n>` the series number, and `<topic>` one or two words. A board batch is `claude/<codename>-<theme>`: the next code name from `/do-next`'s list in alphabetical order, then the batch's main theme (`claude/arclight-pricing`, `claude/impulse-itsa`). A narrow branch dropdown shows only the first characters after `claude/`, so put the distinction there (`claude/ltd-1-ch-file`, `claude/ltd-2-ch-file`). Never use a generic preamble or a series number at the end (`claude/a-few-batches-1`).
+
+### Code Quality Rules
+
+- Trace the test path and the deployment path of the code before you run tests.
+- Do not reformat lines that you do not change, and do not reorder imports. Run linting or formatting fixes only when asked.
+- No fallback paths that hide a failure when you fix a bug.
+- No compatibility adaptors, no backwards-compatible aliases (`export const oldName = newName`) and no "legacy" support code: every caller is in these repositories, so rename everywhere. Code that accepts a parameter and ignores it loses the parameter.
+- No server-side fallbacks to favour tests (`|| process.env.X`): when a parameter is required, the client sends it.
+- Name it, do not comment it. Rename a vague name, then drop the comment that props it up. A rename of an exported identifier is a separate change; flag it.
+- Comments and test names never refer to a PLAN or NEXT document, a "Gap N" or "Phase N" label, a commit hash, an operator directive or a date; that goes in the commit message. A comment exists only to explain a non-obvious why.
+
+### Infrastructure
+
+- CDK in Java with Maven (`./mvnw clean verify`); OIDC from GitHub Actions to AWS; Spotless for Java and Prettier for JS, YAML, JSON and TOML. Stack names are `{env}-{scope}-{StackName}` (`ci-env-IdentityStack`, `root-RootDnsStack`). GitHub Actions does every deployment.
+- Before an infrastructure change: read the CDK construct docs for every resource that it creates, follow the patterns that the codebase has, propose the change and wait for approval, and read the full error and every dependent resource. Make no manual change: code, push, GitHub Actions. Run `./mvnw clean verify` locally before you call the change complete.
+- Stacks must be cleanly destroyable. Data protection comes from backups (DynamoDB PITR for 35 days, cross-account copies), never from `RemovalPolicy.RETAIN`. Use `DESTROY` for everything except a Lambda version with provisioned concurrency, where `RETAIN` works around a CloudFormation deadlock.
+
+### Security Checklist
+
+- Never commit secrets; use Secrets Manager ARNs.
+- Give IAM the least privilege: no `Resource: "*"`; specific ARNs.
+- Validate all user input in Lambda functions.
+- Scope OIDC trust policies to specific repositories.
+
+### A name never written
+
+Never name Tide, the business bank, in any committed file of any DIY Accounting repository: code, configuration, plans, research, comparisons, keyword lists and commit messages. This paragraph is the only exception (operator, 2026-11-29).
+
+### Writing style
+
+Output is facts, observations and theories, in the fewest words, flat and mechanical. No narrative, no build-up, no emotional register, no restatement of a result in a second, more expressive form, and no summary of the significance of the work. Tables and lists over prose. A correction is one sentence: what was wrong, what is right. These rules apply to every human-facing surface: chat replies, commit messages, docs, comments and PR bodies.
+
+- Write technical descriptions in Simplified Technical English (ASD-STE100): the plain word with one meaning, at most 25 words in a descriptive sentence and 20 in a procedural one, active voice, present tense, one action per instruction, no noun clusters of more than three words.
+- Stance prose: delete each sentence part that states no fact. That includes sincerity markers ("genuinely", "actually", "to be clear"), "not X but Y" framing, significance signposts ("the key insight is"), narration of the work ("I found", "let me"), sycophantic openers, service closers ("let me know if"), hedges, reflex triads, em-dash glue and summary conclusions. When the deletion loses no information that the reader can act on, the part was stance; cut its synonyms too. The `plain-prose` skill holds the full rules.
+- Answer shape: open each reply with the answer in one line (the count, the state, the blocker), then a flat list in order. No preamble, no summary after the list. A status question gets the blocker, or "nothing", on line one, then the ordered queue. Operator steps are numbered, one action each, with the URL or command in full; state the ownership once at the top.
+- No performative diligence. Before any flag, caveat, footnote or status line, ask: could the operator act differently on existing work because of this sentence? If not, delete it. Flag a decision only when real alternatives existed, and state them. A settled decision goes in the commit message, never in a live doc.
+- Default to contraction. When asked to make a document shorter, forward-looking or less historical, delete or compress to one line; do not add a caveat. A section labelled "DONE" does not belong in a forward-looking document.
+- Never document capability walls in live docs. What a system cannot do today is a horizon to name; "permanently", "impossible" and "out of scope forever" are purge words. State decisions, invariants and safety rules as such.

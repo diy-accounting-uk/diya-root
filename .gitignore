@@ -1,0 +1,32 @@
+# Build output
+/target/
+/cdk-submit-root.out/
+/dependency-reduced-pom.xml
+
+# Node
+/node_modules/
+
+# Environments
+/.env
+
+# IntelliJ
+/.idea/
+*.iws
+
+# macOS
+**/.DS_Store
+**/._*
+
+# Claude Code local files
+.claude/settings.local.json
+CLAUDE.local.md
+
+# machine-local convenience symlinks to the skill docs, which really live at
+# .claude/skills/<name>/SKILL.md — recreate with `ln -s`, never commit
+
+# CDK output
+/cdk.out/
+
+# Generated diagrams
+*.drawio
+/cdk-root-root-RootDnsStack.drawio.bak

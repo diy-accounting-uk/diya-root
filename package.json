@@ -1,0 +1,32 @@
+{
+  "name": "@diy-accounting-uk/root-diyaccounting-co-uk",
+  "version": "1.0.0",
+  "description": "Root account DNS and holding page management for diyaccounting.co.uk",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "prepare": "node .githooks/install.mjs",
+    "build": "./mvnw clean verify",
+    "cdk:synth": "cd cdk-root && npx cdk synth --require-approval never --ci true --strict --validation && cd ..",
+    "cdk:diff": "cd cdk-root && npx cdk diff && cd ..",
+    "formatting": "prettier --check . && ./mvnw spotless:check",
+    "formatting-fix": "prettier --write . && ./mvnw spotless:apply",
+    "formatting:js": "prettier --check .",
+    "formatting:js-fix": "prettier --write .",
+    "formatting:java": "./mvnw -DskipTests spotless:check",
+    "formatting:java-fix": "./mvnw -DskipTests spotless:apply",
+    "lint:workflows": "./scripts/validate-workflows.sh",
+    "test": "node --test scripts/licence-headers.test.mjs",
+    "update-to-minor": "npx npm-check-updates --upgrade --enginesNode --target minor --verbose --install always",
+    "update-to-latest": "npx npm-check-updates --upgrade --enginesNode --verbose --install always",
+    "update:java": "./scripts/update-java.sh"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1149.0",
+    "npm-check-updates": "^23.1.1",
+    "prettier": "^3.10.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

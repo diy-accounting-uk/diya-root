@@ -1,0 +1,193 @@
+; Zone file for diyaccounting.co.uk
+; Exported from Route53 hosted zone
+; Records: 71
+;
+$ORIGIN diyaccounting.co.uk.
+
+_0949fdd628e5bd35787b77366c0abcf3.ci-gateway                 300    IN CNAME  _db598ee871c9334e6d20aeb37f2aa0cd.jkddzztszm.acm-validations.aws.
+
+_0a261bfce44ca03f5712cac0beaa6bcb.ci-gateway                 300    IN CNAME  _cf67af46a86c9bd205df1cc9e718c986.jkddzztszm.acm-validations.aws.
+
+_1b8b242dda8897bf22f4feec938a902b.prod-gateway               300    IN CNAME  _5e122c630dba03049f09d25dff0469c4.jkddzztszm.acm-validations.aws.
+
+_1bccb4c42a910b784816d6261f41f12d.prod-simulator             300    IN CNAME  _77f2c7aa5a331ba7d5397b4fe0718831.jkddzztszm.acm-validations.aws.
+
+_35190c205a8af5a856ad68d1e6f264e5.ci-holding                 300    IN CNAME  _3dc8f41ecff88de66c06ac638c8c3f78.jkddzztszm.acm-validations.aws.
+
+_362020107898ad78fb64367634394fdc.prod-spreadsheets          300    IN CNAME  _b8110db7b3a956754dcffd0b1604b5db.jkddzztszm.acm-validations.aws.
+
+_3a66921f94b54960b7ca6d5540bc16cd.ci-simulator               300    IN CNAME  _423f85854beaa0ba80158827d856c143.jkddzztszm.acm-validations.aws.
+
+_3b16987868d92703f70c5032464a8c47.auth.submit                300    IN CNAME  _8d8f908347e538c3eef868cc9398b7d5.xlfgrmvvlj.acm-validations.aws.
+
+_3bd3981ee8841aff50cc0666b17acb7a.prod-simulator             300    IN CNAME  _0ff3e3f8c36d2eefa7daad750db3d7b7.jkddzztszm.acm-validations.aws.
+
+_4195c166ead32290f6f4a3476d15490a                            300    IN CNAME  _ab68ab4982da9c209e4f3671fa479b81.fyfbssdptv.acm-validations.aws.
+
+_57cbb14b4bfe57fe82d76adb0393152b.submit                     300    IN CNAME  _7715bb07ad29be8a09a18388b1b64e9b.jkddzztszm.acm-validations.aws.
+
+_664750495e7316533d711ad9e8c9dd9d.submit                     300    IN CNAME  _dc95f927a6739cc45fe700b103dcc7a4.jkddzztszm.acm-validations.aws.
+
+_8567ff80729ec3804fcc7d2a50473b60.prod-gateway               300    IN CNAME  _e95f5e44cea761bd8dc2e116b8b00ab0.jkddzztszm.acm-validations.aws.
+
+_87ff9ef82979c0be707b8e8206d60b38.submit                     300    IN CNAME  _10e778331686f7097ff97e1e0fdcbdda.xlfgrmvvlj.acm-validations.aws.
+
+_8dab2f8ebfc73409934685d6bca59440.spreadsheets               300    IN CNAME  _d48c8d33cedd2901073f91736ca17edb.jkddzztszm.acm-validations.aws.
+
+_9eded2bea514b0cbc387489ade4d8f15.ci-holding                 300    IN CNAME  _ae6d85702a7538dfbb1d1a2b8a6ec8ea.jkddzztszm.acm-validations.aws.
+
+_b6532f2c9754076d2fbab6d5b30d0e11                            300    IN CNAME  _98c99d2ad296876510f940b38f692f9d.jkddzztszm.acm-validations.aws.
+
+_baa63bdbc8b633a7d484735236785653.prod-submit                300    IN CNAME  _dc6d1e443abec63f2d990c06158605e7.jkddzztszm.acm-validations.aws.
+
+_bf9098fc7aeedb6364b107d2f455de04.ci-submit                  300    IN CNAME  _0135182b3e4c1fc5ea13d1e1bc2ed153.jkddzztszm.acm-validations.aws.
+
+_c87484b6134308e42002ae4c28d61dd4.prod-submit                300    IN CNAME  _57a874f7d4276f3962b9f5603f132c22.jkddzztszm.acm-validations.aws.
+
+_c9009bdf3b6c4a56f72a9a4a896ce39e.www                        300    IN CNAME  _250f43ddaf4132f4e535296b7670a1ad.jkddzztszm.acm-validations.aws.
+
+_cc1759d2d51a9c9d7e7311cc6868e918.prod-holding               300    IN CNAME  _fd109f2939cb351750c3e9011794d471.jkddzztszm.acm-validations.aws.
+
+_d9314db1450898e066142e87c7697271.ci-spreadsheets            300    IN CNAME  _9e1e47b8c56b7a94811753d8aa486a28.jkddzztszm.acm-validations.aws.
+
+_e267d6960722eb3bb33873c9ec41f06c.www                        300    IN CNAME  _fe036cc1e58bce69328a6f1b9ecf127f.fyfbssdptv.acm-validations.aws.
+
+_e3b39cd9d7d72d15ceeb66554b476ce4.spreadsheets               300    IN CNAME  _ae4f656bae3d41c094cfb21f7a16a5b9.jkddzztszm.acm-validations.aws.
+
+_e9070cc9140aeac9b9819fecdd973d39.ci-spreadsheets            300    IN CNAME  _2c0feaeac46cda7d9ed74db6c95f1c08.jkddzztszm.acm-validations.aws.
+
+_eec9c1ca514bf4193dd592806a8d49f3.prod-holding               300    IN CNAME  _2d86f5ca85167f4e7c9aabf26683a6b8.jkddzztszm.acm-validations.aws.
+
+_f1962a8661ba9ff0fe2e590e8bb43d9a.ci-submit                  300    IN CNAME  _fb8f56990f33f4885b670c4163df8400.jkddzztszm.acm-validations.aws.
+
+_f8653e9d435702314522cccaf8f194a8.prod-spreadsheets          300    IN CNAME  _0b7c5e29cf64d0d7d59d27a4e1485085.jkddzztszm.acm-validations.aws.
+
+_fd3ad027770a676ce6242fffe0618517.ci-simulator               300    IN CNAME  _bed6edc1c93e1eeb118a6cd848f35dbd.jkddzztszm.acm-validations.aws.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-gateway                                                   A      ALIAS de9dto3k3vhcf.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-gateway                                                   AAAA   ALIAS de9dto3k3vhcf.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-holding                                                   A      ALIAS d2n0mxynwaaox4.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-holding                                                   AAAA   ALIAS d2n0mxynwaaox4.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-simulator                                                 A      ALIAS d25v3yzt3lv0t9.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-simulator                                                 AAAA   ALIAS d25v3yzt3lv0t9.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-spreadsheets                                              A      ALIAS dk6ghpplfgq9t.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-spreadsheets                                              AAAA   ALIAS dk6ghpplfgq9t.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-submit                                                    A      ALIAS ci-accounts.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci-submit                                                    AAAA   ALIAS ci-accounts.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci.submit                                                    A      ALIAS ci-rootdns.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+ci.submit                                                    AAAA   ALIAS ci-rootdns.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+@                                                            A      ALIAS dnloza7zl3wfi.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+@                                                            AAAA   ALIAS dnloza7zl3wfi.cloudfront.net.
+
+@                                                            60     IN MX     1 aspmx.l.google.com.
+@                                                            60     IN MX     2 alt2.aspmx.l.google.com.
+@                                                            60     IN MX     3 alt1.aspmx.l.google.com.
+@                                                            60     IN MX     4 aspmx2.googlemail.com.
+@                                                            60     IN MX     5 aspmx3.googlemail.com.
+
+@                                                            3600   IN NS     ns-1088.awsdns-08.org.
+@                                                            3600   IN NS     ns-1605.awsdns-08.co.uk.
+@                                                            3600   IN NS     ns-134.awsdns-16.com.
+@                                                            3600   IN NS     ns-938.awsdns-53.net.
+
+@                                                            300    IN SOA    ns-1088.awsdns-08.org. awsdns-hostmaster.amazon.com. 2 7200 900 1209600 86400
+
+@                                                            60     IN TXT    "v=spf1 include:_spf.google.com include:amazonses.com ~all"
+@                                                            60     IN TXT    "spf2.0/pra include:_spf.google.com include:amazonses.com ~all"
+@                                                            60     IN TXT    "google-site-verification=nGzIso0TVhSyaVsX5XdYtGHBdk7vLkaVKLMIdDN4ao8"
+
+_dmarc                                                       60     IN TXT    "v=DMARC1; p=quarantine; rua=mailto:support@diyaccounting.co.uk"
+
+google._domainkey                                            60     IN TXT    "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCNt4rjVcpGAeiGc6Cp/cM/HC7Z9ybIUp6LzjkQDlD/jvnWyGOskCMHZiY0vXfaxGh1BHlfGdFdcRuO8RvLIsiqTh+sarC1cCgKNw+dSoDzdXTqXDqpuC05mFX46g8U1ZnDAV06r4Um62oOgy27hjF5ZL2qhJ+QmUNdfS6+pP+4jwIDAQAB"
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-2da1f13.submit                                          A      ALIAS dcyoginiyy2gn.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-2da1f13.submit                                          AAAA   ALIAS dcyoginiyy2gn.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-9f77ccb.submit                                          A      ALIAS d15xe3ql2tsh9.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-9f77ccb.submit                                          AAAA   ALIAS d15xe3ql2tsh9.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-gateway                                                 A      ALIAS dnloza7zl3wfi.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-gateway                                                 AAAA   ALIAS dnloza7zl3wfi.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-holding                                                 A      ALIAS d2to3rbmqtw44v.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-holding                                                 AAAA   ALIAS d2to3rbmqtw44v.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-simulator                                               A      ALIAS d4s3x4pnsw5ik.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-simulator                                               AAAA   ALIAS d4s3x4pnsw5ik.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-spreadsheets                                            A      ALIAS d10s0isuhkjtrs.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-spreadsheets                                            AAAA   ALIAS d10s0isuhkjtrs.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-submit                                                  A      ALIAS prod-9f77ccb.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+prod-submit                                                  AAAA   ALIAS prod-9f77ccb.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+spreadsheets                                                 A      ALIAS d10s0isuhkjtrs.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+spreadsheets                                                 AAAA   ALIAS d10s0isuhkjtrs.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+submit                                                       A      ALIAS prod-9f77ccb.submit.diyaccounting.co.uk.
+
+; ALIAS (Route53-specific, not standard BIND)
+submit                                                       AAAA   ALIAS prod-9f77ccb.submit.diyaccounting.co.uk.
+
+submit                                                       60     IN TXT    "google-site-verification=n1xm8_e4tO8YkSTtFLwONkJ4lfG9H4cgau12vUFxEuk"
+
+webmail                                                      1800   IN CNAME  ghs.google.com.
+
+; ALIAS (Route53-specific, not standard BIND)
+www                                                          A      ALIAS dnloza7zl3wfi.cloudfront.net.
+
+; ALIAS (Route53-specific, not standard BIND)
+www                                                          AAAA   ALIAS dnloza7zl3wfi.cloudfront.net.
+
